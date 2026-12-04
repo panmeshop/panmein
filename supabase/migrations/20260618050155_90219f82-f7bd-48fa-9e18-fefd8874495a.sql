@@ -1,0 +1,21 @@
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid, app_role) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.get_pan_charge() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.admin_list_users(text) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.admin_wallet_adjust(uuid, numeric, text, text) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.admin_set_pan_charge(numeric) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.pan_search_debit(text, numeric, text, text) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.pan_search_complete(uuid, text, text, jsonb) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.pan_search_refund(uuid, text) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.wallet_topup_credit(text, text, numeric, timestamptz, jsonb) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.wallet_topup_mark_status(text, text, jsonb) FROM PUBLIC, anon;
+
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, app_role) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.get_pan_charge() TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.admin_list_users(text) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.admin_wallet_adjust(uuid, numeric, text, text) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.admin_set_pan_charge(numeric) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.pan_search_debit(text, numeric, text, text) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.pan_search_complete(uuid, text, text, jsonb) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.pan_search_refund(uuid, text) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.wallet_topup_credit(text, text, numeric, timestamptz, jsonb) TO service_role;
+GRANT EXECUTE ON FUNCTION public.wallet_topup_mark_status(text, text, jsonb) TO service_role;
